@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://m44q4smmpy7v"]
+
+[ext_resource type="Script" uid="uid://7dl14xyoo3ng" path="res://UI/windows/layer_menu.gd" id="1_uxmgr"]
+
+[node name="PopupMenu" type="PopupMenu" groups=["layer_rmb"]]
+auto_translate_mode = 1
+visible = true
+unfocusable = true
+script = ExtResource("1_uxmgr")

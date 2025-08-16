@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://ch0ulyy1cobh2"]
+
+[ext_resource type="Shader" uid="uid://cg5ikcawo4kkj" path="res://core/selection/shader.gdshader" id="1_x712a"]
+[ext_resource type="Script" uid="uid://duda6au233mk" path="res://core/selection/selection_panel.gd" id="2_x6jao"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xnb6"]
+shader = ExtResource("1_x712a")
+shader_parameter/size = Vector2(16, 16)
+
+[node name="selection_frame" type="Panel"]
+texture_filter = 1
+material = SubResource("ShaderMaterial_0xnb6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -512.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_x6jao")

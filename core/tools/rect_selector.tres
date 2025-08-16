@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Rect_selector" load_steps=2 format=3 uid="uid://davunwxj46ou8"]
+
+[ext_resource type="Script" uid="uid://bb821g36evlav" path="res://core/tools/rect_selector.gd" id="1_pvtk3"]
+
+[resource]
+script = ExtResource("1_pvtk3")
+metadata/_custom_type_script = "uid://bb821g36evlav"

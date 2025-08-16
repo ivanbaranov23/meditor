@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3 uid="uid://gufvj7lj861k"]
+
+[ext_resource type="Script" uid="uid://c4w23qu51d3og" path="res://UI/tools/color_wheel.gd" id="1_mtswd"]
+[ext_resource type="Shader" uid="uid://cdenwr6klfhq" path="res://UI/tools/color_wheel.gdshader" id="2_a5oy7"]
+[ext_resource type="Texture2D" uid="uid://ckuoi52qsylu0" path="res://UI/hue_strip.png" id="3_3nc35"]
+[ext_resource type="Texture2D" uid="uid://bt11fx6pt5cfb" path="res://UI/checker.png" id="4_3nc35"]
+[ext_resource type="Texture2D" uid="uid://cct3c1kbx2dqy" path="res://UI/color_bg.png" id="5_ax1so"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ax1so"]
+shader = ExtResource("2_a5oy7")
+shader_parameter/hue = 1.0
+
+[node name="color_wheel" type="Control"]
+custom_minimum_size = Vector2(100, 130)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 1
+script = ExtResource("1_mtswd")
+
+[node name="V" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="rect" type="ColorRect" parent="V"]
+material = SubResource("ShaderMaterial_ax1so")
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="hue" type="TextureRect" parent="V"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+texture = ExtResource("3_3nc35")
+expand_mode = 1
+
+[node name="transparency" type="TextureRect" parent="V"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+texture = ExtResource("4_3nc35")
+
+[node name="h" type="HBoxContainer" parent="V"]
+layout_mode = 2
+
+[node name="left" type="TextureRect" parent="V/h"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_ax1so")
+stretch_mode = 5
+
+[node name="c" type="ColorRect" parent="V/h/left"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="right" type="TextureRect" parent="V/h"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_ax1so")
+stretch_mode = 5
+
+[node name="c" type="ColorRect" parent="V/h/right"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="gui_input" from="V/rect" to="." method="_on_rect_gui_input"]
+[connection signal="gui_input" from="V/hue" to="." method="_on_hue_gui_input"]
+[connection signal="gui_input" from="V/transparency" to="." method="_on_transparency_gui_input"]

@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://cw5aljbijc43l"]
+
+[ext_resource type="Script" uid="uid://lx3k2wrjkw7k" path="res://core/display/image_settings.gd" id="1_myef7"]
+
+[node name="image_settings" type="Window"]
+auto_translate_mode = 1
+initial_position = 1
+size = Vector2i(400, 400)
+visible = false
+transient = true
+exclusive = true
+script = ExtResource("1_myef7")
+
+[node name="V" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="V"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="s1" type="Control" parent="V"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="name" type="HBoxContainer" parent="V"]
+layout_mode = 2
+
+[node name="l" type="Label" parent="V/name"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name:"
+horizontal_alignment = 1
+
+[node name="name" type="LineEdit" parent="V/name"]
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="s2" type="Control" parent="V"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="resize" type="Button" parent="V"]
+layout_mode = 2
+text = "Resize"
+
+[node name="s3" type="Control" parent="V"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="copy" type="Button" parent="V"]
+layout_mode = 2
+text = "Make Duplicate"
+
+[node name="s4" type="Control" parent="V"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="apply" type="Button" parent="V"]
+layout_mode = 2
+text = "Apply"
+
+[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="focus_exited" from="." to="." method="_on_close_requested"]
+[connection signal="pressed" from="V/copy" to="." method="_on_copy_pressed"]
+[connection signal="pressed" from="V/apply" to="." method="_on_apply_pressed"]

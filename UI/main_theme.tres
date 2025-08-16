@@ -1,0 +1,35 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://by6whcg4vy6hk"]
+
+[ext_resource type="StyleBox" uid="uid://dhn383oxsjgq0" path="res://UI/frame9_hover_box.tres" id="1_7m7pu"]
+[ext_resource type="StyleBox" uid="uid://ktck60dlwif5" path="res://UI/panel.tres" id="1_cfsd7"]
+[ext_resource type="StyleBox" uid="uid://cs0pjvr7ia421" path="res://UI/frame9_box_texture.tres" id="2_7m7pu"]
+[ext_resource type="StyleBox" uid="uid://c4vjatdip0r5r" path="res://UI/frame9_pressed_box.tres" id="3_cfsd7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cfsd7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7m7pu"]
+
+[resource]
+HBoxContainer/constants/separation = 0
+Label/styles/normal = ExtResource("1_cfsd7")
+MarginContainer/constants/margin_bottom = 4
+MarginContainer/constants/margin_left = 0
+MarginContainer/constants/margin_right = 0
+MarginContainer/constants/margin_top = 4
+MenuBar/styles/hover = ExtResource("1_7m7pu")
+MenuBar/styles/normal = ExtResource("2_7m7pu")
+MenuBar/styles/pressed = ExtResource("3_cfsd7")
+MenuButton/styles/hover = ExtResource("1_7m7pu")
+MenuButton/styles/normal = ExtResource("2_7m7pu")
+MenuButton/styles/pressed = ExtResource("3_cfsd7")
+Panel/styles/panel = ExtResource("1_cfsd7")
+PanelContainer/styles/panel = ExtResource("1_cfsd7")
+TabContainer/constants/icon_separation = 0
+TabContainer/constants/side_margin = 0
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_cfsd7")
+TabContainer/styles/tab_focus = SubResource("StyleBoxEmpty_7m7pu")
+TabContainer/styles/tab_hovered = ExtResource("1_7m7pu")
+TabContainer/styles/tab_selected = ExtResource("3_cfsd7")
+TabContainer/styles/tab_unselected = ExtResource("2_7m7pu")
+VBoxContainer/constants/separation = 0
+VSplitContainer/constants/separation = 4

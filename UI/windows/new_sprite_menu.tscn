@@ -1,0 +1,109 @@
+[gd_scene load_steps=3 format=3 uid="uid://f1h3j85ggsnp"]
+
+[ext_resource type="Script" uid="uid://b1qhma0akwyef" path="res://UI/windows/new_sprite_menu.gd" id="1_i4ke8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4ke8"]
+
+[node name="new_sprite_menu" type="Window"]
+initial_position = 1
+size = Vector2i(350, 500)
+visible = false
+transient = true
+unresizable = true
+popup_window = true
+force_native = true
+script = ExtResource("1_i4ke8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "New sprite"
+horizontal_alignment = 1
+
+[node name="s1" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="name" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="l" type="Label" parent="VBoxContainer/name"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name:"
+horizontal_alignment = 1
+
+[node name="name" type="LineEdit" parent="VBoxContainer/name"]
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="w" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="l" type="Label" parent="VBoxContainer/w"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Width:"
+horizontal_alignment = 1
+
+[node name="width" type="LineEdit" parent="VBoxContainer/w"]
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+virtual_keyboard_type = 2
+
+[node name="h" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="l" type="Label" parent="VBoxContainer/h"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Height:"
+horizontal_alignment = 1
+
+[node name="height" type="LineEdit" parent="VBoxContainer/h"]
+layout_mode = 2
+size_flags_horizontal = 3
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="s2" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="info" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i4ke8")
+horizontal_alignment = 1
+
+[node name="create" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "create
+"
+
+[node name="s3" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[connection signal="text_changed" from="VBoxContainer/name/name" to="." method="_on_name_text_submitted"]
+[connection signal="text_submitted" from="VBoxContainer/name/name" to="." method="_on_name_text_submitted"]
+[connection signal="text_changed" from="VBoxContainer/w/width" to="." method="_on_width_text_changed"]
+[connection signal="text_submitted" from="VBoxContainer/w/width" to="." method="_on_width_text_submitted"]
+[connection signal="text_changed" from="VBoxContainer/h/height" to="." method="_on_height_text_changed"]
+[connection signal="text_submitted" from="VBoxContainer/h/height" to="." method="_on_height_text_submitted"]
+[connection signal="pressed" from="VBoxContainer/create" to="." method="_on_create_pressed"]

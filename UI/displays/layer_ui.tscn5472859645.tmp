@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://dj476m76v62n3"]
+
+[ext_resource type="Script" uid="uid://dwp3krk7l2te0" path="res://UI/displays/layer_ui.gd" id="1_5vxh8"]
+[ext_resource type="Texture2D" uid="uid://doy8v0iacjuhc" path="res://UI/arrows/move.png" id="2_0sgk3"]
+[ext_resource type="Texture2D" uid="uid://c3jo2nsf5o4lf" path="res://UI/arrows/right_arrow2.png" id="2_o2quv"]
+[ext_resource type="Texture2D" uid="uid://oc2ytcab0q6v" path="res://UI/arrows/right_arrow1.png" id="3_0bo53"]
+[ext_resource type="Texture2D" uid="uid://r7rm8hk2kkb8" path="res://UI/arrows/move_pressed.png" id="3_sg2cx"]
+[ext_resource type="Texture2D" uid="uid://bfry5ya1t1myv" path="res://UI/arrows/move_focus.png" id="4_hq2fi"]
+[ext_resource type="Texture2D" uid="uid://gcvseq4rivdv" path="res://UI/eye_visible.png" id="5_hq2fi"]
+[ext_resource type="Texture2D" uid="uid://dtnanc7558pus" path="res://UI/tools/pen.png" id="5_vg0no"]
+[ext_resource type="Texture2D" uid="uid://45syitwi0kat" path="res://UI/eye_hidden.png" id="6_vg0no"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vg0no"]
+bg_color = Color(0.2832, 0.416147, 0.59, 1)
+
+[node name="layer_ui" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+script = ExtResource("1_5vxh8")
+
+[node name="bg" type="Panel" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vg0no")
+
+[node name="H" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="header" type="HBoxContainer" parent="H"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="arrow" type="TextureButton" parent="H/header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+button_mask = 0
+texture_normal = ExtResource("2_o2quv")
+texture_pressed = ExtResource("3_0bo53")
+stretch_mode = 0
+
+[node name="move" type="TextureButton" parent="H/header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture_normal = ExtResource("2_0sgk3")
+texture_pressed = ExtResource("3_sg2cx")
+texture_hover = ExtResource("4_hq2fi")
+stretch_mode = 0
+
+[node name="icon" type="TextureRect" parent="H/header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5_vg0no")
+
+[node name="edit" type="TextEdit" parent="H/header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Layer"
+context_menu_enabled = false
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="visible" type="TextureButton" parent="H/header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+toggle_mode = true
+texture_normal = ExtResource("5_hq2fi")
+texture_pressed = ExtResource("6_vg0no")
+stretch_mode = 0

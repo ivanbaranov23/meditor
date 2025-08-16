@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwtee5axq6vyh"]
+
+[ext_resource type="Script" uid="uid://dcndqddwhdfj7" path="res://core/display/frame_display.gd" id="1_s3o1n"]
+
+[node name="frame_display" type="Sprite2D"]
+centered = false
+script = ExtResource("1_s3o1n")

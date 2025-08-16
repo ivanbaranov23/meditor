@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Pen" load_steps=2 format=3 uid="uid://cbg1e805wha80"]
+
+[ext_resource type="Script" uid="uid://cajj4dgxjejgs" path="res://core/tools/pen.gd" id="1_rxao3"]
+
+[resource]
+script = ExtResource("1_rxao3")
+metadata/_custom_type_script = "uid://cajj4dgxjejgs"

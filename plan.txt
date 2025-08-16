@@ -1,0 +1,56 @@
+save load
+	custom extension
+	export
+
+
+generating
+	UV map
+
+layers
+	merging
+	special layers
+		tileset?
+		skin-skeleton
+	layer folders
+	meta layer
+	ui
+
+tool:
+	pen
+		shapes
+		custom
+		2 colors
+	eraser
+	fill
+		connecting
+		continious
+	selection
+	magic pen
+	
+	symetry
+		cardinal
+		diagonal
+		grid
+		
+
+selection:
+	bitmap?
+
+color:
+	normal 2 color
+	palette replacing
+		left -> plus
+		right -> minus
+	random color
+		range
+	
+
+loop:
+	player input -> input_manager
+	input_manager -> image_holder or UI or undo_sys or selection
+	image_holder (input + selection + whatnot) -> current_tool -> mod_cell
+	mod_cell -> undo_sys
+	mod_cell -> image_holder -> frame_display
+	
+	UI:
+		input -> image_holder layers or frames or tool

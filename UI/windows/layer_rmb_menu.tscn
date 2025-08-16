@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdylxj8ygu6ee"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_anw6c"]
+bg_color = Color(0.2832, 0.416147, 0.59, 1)
+
+[node name="layer_rmb_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="M" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 8.0
+
+[node name="Panel" type="Panel" parent="M"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_anw6c")
+
+[node name="V" type="VBoxContainer" parent="M"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Button" type="Button" parent="M/V"]
+layout_mode = 2
+text = "add layer"
+
+[node name="Button2" type="Button" parent="M/V"]
+layout_mode = 2
+text = "delete layer"
+
+[node name="Button3" type="Button" parent="M/V"]
+layout_mode = 2
+text = "duplicate"
+
+[node name="Button4" type="Button" parent="M/V"]
+layout_mode = 2
+text = "merge down"
